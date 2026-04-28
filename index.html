@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StillzCut – Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --violet: #7C3AED;
+      --violet-light: #A78BFA;
+      --violet-pale: rgba(124,58,237,0.12);
+      --cyan: #06B6D4;
+      --cyan-dim: rgba(6,182,212,0.15);
+      --dark: #080A12;
+      --darker: #05070F;
+      --card: #0D1020;
+      --card2: #111528;
+      --border: rgba(124,58,237,0.2);
+      --border2: rgba(6,182,212,0.15);
+      --text: #BFC8E8;
+      --muted: #4A5280;
+      --white: #E8EEFF;
+      --green: #10B981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--darker);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 10%, rgba(124,58,237,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 90%, rgba(6,182,212,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 30% at 60% 40%, rgba(124,58,237,0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Noise grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, #060810 0%, var(--darker) 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan), var(--violet-light), var(--cyan), var(--violet));
+      background-size: 300% 100%;
+      animation: sweep 8s linear infinite;
+    }
+
+    @keyframes sweep {
+      0% { background-position: 0% 0; }
+      100% { background-position: 300% 0; }
+    }
+
+    /* Decorative grid lines */
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124,58,237,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,58,237,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 24px 36px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(22px, 5vw, 38px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .header-text h1 span {
+      background: linear-gradient(135deg, var(--violet-light), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-text .sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .header-scan {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124,58,237,0.3), transparent);
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tagline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tagline::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 200px; height: 100%;
+      background: radial-gradient(ellipse at right center, rgba(6,182,212,0.06), transparent);
+      pointer-events: none;
+    }
+
+    .hero-tagline p { margin-bottom: 0; font-size: 15px; line-height: 1.9; }
+
+    /* ─── SECTION HEADERS ─── */
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(10px, 1.5vw, 11px);
+      color: var(--cyan);
+      background: var(--card);
+      border: 1px solid var(--border2);
+      border-left: 3px solid var(--violet);
+      padding: 14px 20px;
+      margin: 52px 0 20px;
+      border-radius: 0 6px 6px 0;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--violet-light);
+      margin: 24px 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.8;
+    }
+
+    p { color: var(--text); margin-bottom: 14px; }
+    strong { color: var(--white); font-weight: 600; }
+
+    a {
+      color: var(--violet-light);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(167,139,250,0.3);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    a:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    ul { list-style: none; padding: 0; margin-bottom: 14px; }
+    ul li {
+      padding: 9px 12px 9px 36px;
+      position: relative;
+      color: var(--text);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 12px;
+      color: var(--violet-light);
+      font-size: 13px;
+    }
+
+    /* ─── FEATURE GRID ─── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 16px 0 24px;
+    }
+
+    .feat-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+    .feat-item:hover { border-color: rgba(124,58,237,0.4); }
+
+    .feat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── TOOLS GRID ─── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+
+    .tool-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .tool-card:hover { border-color: rgba(124,58,237,0.4); transform: translateY(-2px); }
+
+    .tool-card .tool-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .tool-card .tool-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tool-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item:hover { border-color: rgba(124,58,237,0.35); }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+
+    .faq-question:hover { background: rgba(124,58,237,0.05); }
+
+    .faq-question .arrow {
+      color: var(--violet-light);
+      font-size: 18px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-question.open .arrow { transform: rotate(90deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-answer.open { max-height: 600px; }
+
+    .faq-answer-inner {
+      padding: 14px 22px 18px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.8;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── INFO CARD ─── */
+    .info-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-box {
+      background: var(--card2);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-top: 10px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.07), transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-box .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--violet), #6D28D9);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      border-bottom: none;
+      margin: 16px 0 8px;
+      transition: opacity 0.2s, transform 0.1s;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-box .email-btn:hover { opacity: 0.88; transform: translateY(-1px); color: #fff; border-bottom: none; }
+
+    /* ─── LINKS ─── */
+    .links-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 12px;
+      color: var(--text);
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .link-pill:hover { color: var(--white); border-color: var(--violet-light); }
+
+    /* ─── PLATFORM BADGE GRID ─── */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 24px;
+    }
+
+    .platform-badge {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .platform-badge .ratio {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--violet-light);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      margin-top: 80px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .footer-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 16px auto;
+      max-width: 300px;
+    }
+
+    @media (max-width: 500px) {
+      .header-inner { padding: 28px 16px 24px; gap: 16px; }
+      .container { padding: 32px 16px 60px; }
+      .features-grid, .tools-grid { grid-template-columns: 1fr 1fr; }
+      .platform-grid { grid-template-columns: 1fr 1fr; }
+      .contact-box { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <!-- StillzCut icon: subtitle/video concept -->
+    <div class="app-icon">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="88" height="88" rx="18" fill="none" stroke="#7C3AED" stroke-width="1.5"/>
+        <rect x="6" y="6" width="88" height="88" rx="18" fill="rgba(124,58,237,0.06)"/>
+        <!-- Play button shape -->
+        <rect x="14" y="18" width="72" height="46" rx="6" fill="none" stroke="#A78BFA" stroke-width="1.5"/>
+        <rect x="14" y="18" width="72" height="46" rx="6" fill="rgba(124,58,237,0.08)"/>
+        <polygon points="38,28 38,52 62,40" fill="none" stroke="#06B6D4" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Subtitle lines -->
+        <rect x="14" y="70" width="32" height="5" rx="2.5" fill="rgba(167,139,250,0.6)"/>
+        <rect x="50" y="70" width="36" height="5" rx="2.5" fill="rgba(6,182,212,0.5)"/>
+        <rect x="14" y="80" width="20" height="5" rx="2.5" fill="rgba(167,139,250,0.3)"/>
+        <rect x="38" y="80" width="48" height="5" rx="2.5" fill="rgba(6,182,212,0.3)"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Stillz<span>Cut</span></h1>
+      <div class="sub">Support Center — Help &amp; FAQ</div>
+    </div>
+  </div>
+  <div class="header-scan"></div>
+</header>
+
+<div class="container">
+
+  <div class="hero-tagline">
+    <p>
+      Welcome to <strong>StillzCut Support</strong>. StillzCut makes your short videos speak every language — auto subtitles, AI-powered translation, and custom caption styles, all in one tap. Browse the FAQ below or reach out to our team directly.
+    </p>
+  </div>
+
+  <!-- APP OVERVIEW -->
+  <h2>About StillzCut</h2>
+  <p>StillzCut is the all-in-one video subtitle and translation app for creators on Instagram Reels, TikTok, and YouTube Shorts. Go from local creator to global brand — one video, every language, every platform.</p>
+
+  <div class="features-grid">
+    <div class="feat-item"><div class="feat-dot" style="background:#A78BFA;"></div>Video Translation</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#06B6D4;"></div>Auto Subtitles &amp; Captions</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#7C3AED;"></div>Custom Subtitle Styles</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#06B6D4;"></div>Quick Video Editing</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#A78BFA;"></div>Music &amp; Audio Import</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#10B981;"></div>Multi-Platform Export</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#7C3AED;"></div>Text Animations</div>
+    <div class="feat-item"><div class="feat-dot" style="background:#06B6D4;"></div>No Watermark Export</div>
+  </div>
+
+  <!-- CORE TOOLS -->
+  <h2>Core Tools Overview</h2>
+  <p>Every tool in StillzCut is purpose-built for short-form video creators.</p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">🌍</div>
+      <div class="tool-name">Video Translation</div>
+      <p>Translate your video's speech into multiple languages instantly. AI-powered and natural-sounding.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📝</div>
+      <div class="tool-name">Auto Subtitles</div>
+      <p>Generate accurate captions from your speech with AI recognition. Supports multiple languages with auto-detection.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🎨</div>
+      <div class="tool-name">Subtitle Styles</div>
+      <p>Custom fonts, colors, outlines, shadows, and text animations. Match your brand every time.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">✂️</div>
+      <div class="tool-name">Video Editor</div>
+      <p>Trim and cut clips with a clean timeline. Import from camera roll instantly and edit with precision.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🎵</div>
+      <div class="tool-name">Music &amp; Audio</div>
+      <p>Import your own tracks for branded content. Adjust audio levels for the perfect mix.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📱</div>
+      <div class="tool-name">Multi-Platform Export</div>
+      <p>Export in vertical, horizontal, or square — perfect for every platform and format.</p>
+    </div>
+  </div>
+
+  <!-- EXPORT FORMATS -->
+  <h2>Export Formats</h2>
+  <p>StillzCut exports at the perfect aspect ratio for every platform — no manual resizing needed.</p>
+  <div class="platform-grid">
+    <div class="platform-badge">
+      <span class="ratio">9:16</span>
+      Reels · TikTok · Shorts
+    </div>
+    <div class="platform-badge">
+      <span class="ratio">16:9</span>
+      YouTube · Presentations
+    </div>
+    <div class="platform-badge">
+      <span class="ratio">1:1</span>
+      Instagram Feed Posts
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I add automatic subtitles to my video?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Import your video from the home screen and select <strong>Auto Subtitles</strong>. StillzCut's AI speech recognition will automatically transcribe your video's audio and generate captions. You can review and edit the generated text, then choose a subtitle style before exporting.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How does video translation work?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        After importing your video, select <strong>Video Translation</strong> and choose your target language. StillzCut uses AI-powered translation to convert your speech into accurate, natural-sounding subtitles in the selected language. This lets you reach international audiences without reshooting your content.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      Which languages are supported for subtitles and translation?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        StillzCut supports a wide range of languages for both auto-subtitle generation and translation. The app automatically detects the language spoken in your video. For the full up-to-date list of supported languages, check the language selector inside the app or contact us at <a href="mailto:support@vaykr.qzz.io">support@vaykr.qzz.io</a>.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I customize the subtitle style?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        After generating subtitles, tap <strong>Customize Style</strong> to open the style editor. You can choose from modern preset designs or manually adjust fonts, colors, outlines, shadows, and text animations. Your custom style is saved so you can apply it consistently across all your videos.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I trim or cut my video?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Import your clip and tap <strong>Edit Video</strong>. Use the intuitive timeline to drag the start and end handles to your desired cut points. You can also split clips at any position. The trim tool is designed for precision — perfect for cutting tight Reels and TikToks.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I add my own music or audio track?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Tap <strong>Music &amp; Audio</strong> in the editor and select <strong>Import Track</strong> to choose a song from your device's music library or Files app. Use the audio level sliders to balance your imported track with the original video audio for a clean, professional mix.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I export in the right format for Instagram, TikTok, or YouTube?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        When exporting, tap <strong>Export Settings</strong> and choose your platform — StillzCut will automatically apply the correct aspect ratio: <strong>9:16</strong> for Reels, TikTok, and Shorts; <strong>16:9</strong> for YouTube; or <strong>1:1</strong> for Instagram feed posts. Exported videos are saved directly to your Camera Roll.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      Where are my exported videos saved?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        All exported videos are saved <strong>directly to your device's Camera Roll / Photos library</strong>. StillzCut does not upload, access, or store your videos or audio on any external server. Your content stays on your device.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      Why does StillzCut need access to my microphone and photos?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        <strong>Photo/Video library access</strong> is needed to import videos for editing and to save your exported videos back to your camera roll. <strong>Microphone access</strong> may be requested if you record directly within the app. You can manage all permissions at any time in <strong>Settings → Privacy</strong> on your iPhone.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      What does StillzCut Pro include?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        StillzCut Pro unlocks <strong>unlimited translations</strong>, the full premium subtitle style library, all text animation effects, watermark-free exports, and priority access to new features. Subscription options include weekly, monthly, yearly, and lifetime plans. All payments are processed securely through the <strong>Apple App Store</strong> — we never have access to your billing details.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I cancel my StillzCut Pro subscription?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Subscriptions are managed entirely by Apple. Cancel at any time via <strong>Settings → [Your Name] → Subscriptions</strong> on your iPhone. Select StillzCut Pro and tap <strong>Cancel Subscription</strong>. Your Pro access remains active until the end of the current billing period.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      I was charged but Pro features aren't unlocked — what do I do?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Tap the <strong>Restore Purchases</strong> button inside the app (found in the subscription or settings screen). This re-syncs your purchase with the App Store. If Pro features still aren't unlocked after restoring, please email us at <a href="mailto:support@vaykr.qzz.io">support@vaykr.qzz.io</a> and we'll resolve it quickly.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      The subtitles aren't accurate — how can I fix them?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        AI transcription accuracy depends on audio clarity. For best results, use videos with clear speech and minimal background noise. After generation, you can manually edit any subtitle line by tapping it in the subtitle editor. If you're consistently seeing poor accuracy for a specific language, please let us know at <a href="mailto:support@vaykr.qzz.io">support@vaykr.qzz.io</a>.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      The app crashed or a feature isn't working — how do I report it?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Please email us at <a href="mailto:support@vaykr.qzz.io">support@vaykr.qzz.io</a> with a brief description of the issue, your iPhone model, and iOS version. Screenshots or screen recordings are very helpful. We aim to respond within <strong>5 business days</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      How do I request deletion of my data?
+      <span class="arrow">▸</span>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        You can request deletion of any personal data associated with your account (e.g., subscription records) by emailing us at <a href="mailto:support@vaykr.qzz.io">support@vaykr.qzz.io</a> with the subject line <strong>"Data Deletion Request"</strong>. We will process your request within 30 days.
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <h2>Tips for Better Subtitles &amp; Reach</h2>
+  <ul>
+    <li>Record in a <strong>quiet environment</strong> — clear audio dramatically improves AI transcription accuracy.</li>
+    <li>Use <strong>high-contrast subtitle styles</strong> (light text on dark outline, or vice versa) so captions are readable on any background.</li>
+    <li>Enable subtitles on <strong>every video</strong> — 80% of viewers watch with sound off, so captions directly increase watch time.</li>
+    <li>Translate your best-performing videos first — <strong>repurposing existing content</strong> into new languages is the fastest way to grow internationally.</li>
+    <li>Use <strong>consistent subtitle styling</strong> across all your videos to build a recognizable brand identity.</li>
+    <li>Export at <strong>full resolution</strong> — platforms compress video, so always start at the highest quality to preserve sharpness.</li>
+    <li>Pair subtitle translations with a <strong>native language hook</strong> in your caption to signal to international audiences that your content is for them.</li>
+  </ul>
+
+  <!-- USEFUL LINKS -->
+  <h2>Useful Links</h2>
+  <div class="info-card">
+    <p>Key documents and resources for StillzCut.</p>
+    <div class="links-row">
+      <a href="#" class="link-pill">🔒 Privacy Policy</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" class="link-pill">📄 Terms of Use (EULA)</a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <h2>Contact Support</h2>
+  <div class="contact-box">
+    <p>Can't find the answer you're looking for? Our support team is happy to help.</p>
+    <a href="mailto:support@vaykr.qzz.io" class="email-btn">
+      ✉ support@vaykr.qzz.io
+    </a>
+    <p style="color: var(--muted); font-size: 13px; margin-bottom: 0;">We aim to respond to all inquiries within 5 business days.</p>
+  </div>
+
+  <footer>
+    <div class="footer-line"></div>
+    <p>© 2026 StillzCut &nbsp;·&nbsp; All Rights Reserved &nbsp;·&nbsp; AI Subtitle &amp; Video Translation</p>
+    <div class="footer-line"></div>
+  </footer>
+
+</div>
+
+<script>
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+</script>
+
+</body>
+</html>
